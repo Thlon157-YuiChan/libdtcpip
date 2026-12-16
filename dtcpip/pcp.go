@@ -77,8 +77,16 @@ func ReadPackets(r io.Reader, yield func(ProtectedPacket) error) error {
 	}
 }
 
-// DecryptPacket decrypts a PCP.
+// DecryptPacket decrypts a PCP. E-EMI 0x0 (cleartext) recordings carry their
+// content in the clear after the PCP header and need no decryption.
 func DecryptPacket(packet ProtectedPacket, exchangeKey []byte) ([]byte, error) {
+	if packet.EncryptionMode() == 0 && packet.CipherAlgorithm() == 0 {
+		cl := packet.ContentLength()
+		if cl < 0 || cl > len(packet.WireBytes)-PCPHeaderSize {
+			return nil, NewDTCPError("invalid cleartext content length")
+		}
+		return append([]byte(nil), packet.WireBytes[PCPHeaderSize:PCPHeaderSize+cl]...), nil
+	}
 	contentKey, iv, err := DeriveContentKey(exchangeKey, packet.EncryptionMode(), packet.Nonce())
 	if err != nil {
 		return nil, err
