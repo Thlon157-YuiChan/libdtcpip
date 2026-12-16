@@ -33,7 +33,7 @@ client.Stream(resource, onData, nil, onEvent)
 
 ## 謝辞
 
-本プロジェクトは [tsukumijima/pydtcpip](https://github.com/tsukumijima/pydtcpip) (MIT License) を Go に移植したものです。
+本プロジェクトは [tsukumijima/pydtcpip](https://github.com/tsukumijima/pydtcpip) (MIT License, Copyright (c) 2026 tsukumi) を Go に移植したものです。詳細は `NOTICE` を参照してください。
 
 ## ライセンス
 
