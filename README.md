@@ -37,4 +37,6 @@ client.Stream(resource, onData, nil, onEvent)
 
 ## ライセンス
 
+元 MIT ライセンスの表示は `NOTICE` ファイルを参照してください。
+
 LGPL-3.0 (see LICENSE)

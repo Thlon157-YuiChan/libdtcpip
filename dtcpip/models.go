@@ -1,3 +1,7 @@
+// Ported from tsukumijima/pydtcpip (MIT License)
+// Copyright (c) 2026 tsukumi
+// See NOTICE file for full license text.
+
 package dtcpip
 
 import "fmt"
