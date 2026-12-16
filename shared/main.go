@@ -14,7 +14,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/chihaya/libdtcpip/dtcpip"
+	"github.com/Thlon157-YuiChan/libdtcpip/dtcpip"
 )
 
 //export LibDTCPIPVersion

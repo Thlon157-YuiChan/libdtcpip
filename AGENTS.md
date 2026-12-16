@@ -3,7 +3,7 @@
 ## Project
 
 Go port of `pydtcpip` (DTCP-IP with DLNA/UPnP) as a reusable library + C shared library.
-Module: `github.com/chihaya/libdtcpip`. Go 1.27.
+Module: `github.com/Thlon157-YuiChan/libdtcpip`. Go 1.27.
 
 ## Layout
 
