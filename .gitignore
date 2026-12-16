@@ -1,0 +1,38 @@
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+go.work.sum
+
+# Binaries
+/bin/
+/dist/
+
+# Dependency / module cache (local)
+vendor/
+
+# Secrets / credentials
+credentials.env
+*.env
+srm.bin
+*.pem
+*.key
+
+# Reference source (third-party, do not publish)
+/reference/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Test artifacts
+/tmp/
+*.log
