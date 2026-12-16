@@ -1,6 +1,6 @@
 # libdtcpip
 
-pydtcpip (DTCP-IP 実装) を Go に移植したライブラリです。DTCP-IP の認証・復号・GET Move と C 共有ライブラリを提供します。DLNA の発見・一覧取得は含まず、`huin/goupnp` 等と併用します。
+pydtcpip (自由な DTCP-IP 実装) を Go に移植したライブラリです。DTCP-IP の認証・復号・GET Move と C 共有ライブラリを提供します。DLNA の発見・一覧取得は含まず、`huin/goupnp` 等と併用します。
 
 ## ビルド / テスト
 
