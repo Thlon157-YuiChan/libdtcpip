@@ -34,4 +34,4 @@ client.Stream(resource, onData, nil, onEvent)
 
 ## ライセンス
 
-未設定
+LGPL-3.0 (see LICENSE)
