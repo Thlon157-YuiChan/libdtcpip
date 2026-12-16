@@ -32,6 +32,10 @@ client.Stream(resource, onData, nil, onEvent)
 - 実装済み: crypto/SRM/PCP/AKE/Move, DTCPClient, FileSink, DeviceStore, C 共有ライブラリ
 - 未実装: DLNA 発見・一覧, 受信側 (DubbingReceiver), TUI/CLI
 
+## 謝辞
+
+本プロジェクトは [tsukumijima/pydtcpip](https://github.com/tsukumijima/pydtcpip) (MIT License) を Go に移植したものです。現在オリジナルは非公開の可能性があります。
+
 ## ライセンス
 
 LGPL-3.0 (see LICENSE)
