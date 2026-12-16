@@ -29,8 +29,7 @@ client.Stream(resource, onData, nil, onEvent)
 
 ## スコープ
 
-- 実装済み: crypto/SRM/PCP/AKE/Move, DTCPClient, FileSink, DeviceStore, C 共有ライブラリ
-- 未実装: DLNA 発見・一覧, 受信側 (DubbingReceiver), TUI/CLI
+本ライブラリは DTCP-IP の送信側機能に焦点を当てています。認証 (AKE)、保護パケット (PCP) の読み取りと復号、GET Move による録画受信と finalization、Move の再開、ストリーミング、ファイル保存 (FileSink)、認証情報と SRM の永続化 (DeviceStore)、および C 共有ライブラリとしての公開を実装しています。一方で DLNA の発見・一覧取得、受信側 (DubbingReceiver/NAS)、TUI/CLI は対象外であり、DLNA は goupnp などの外部ライブラリと併用する想定です。
 
 ## 謝辞
 
