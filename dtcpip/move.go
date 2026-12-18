@@ -176,7 +176,7 @@ func (mt *MoveTransaction) Cancel() error {
 	if mt.onEvent != nil {
 		mt.onEvent(map[string]any{"type": "move_cancel_requested"})
 	}
-	_, err := mt.exchange(MV_CANCEL, []byte{byte(mt.ExchangeKey.Label)}, 0, true)
+	_, err := mt.exchange(MV_CANCEL, []byte{byte(mt.ExchangeKey.Label)}, 1, true)
 	if err != nil {
 		return err
 	}
