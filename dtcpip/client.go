@@ -20,8 +20,9 @@ type DTCPClient struct {
 	SRM          SRM
 	OnSRMUpdate  SRMUpdateCallback
 	Timeout      time.Duration
-	HTTPClient   *http.Client
-	EventCh      chan<- any
+	HTTPClient       *http.Client
+	StreamHTTPClient *http.Client
+	EventCh          chan<- any
 }
 
 func (c *DTCPClient) dispatchEvent(e any) {
@@ -83,7 +84,15 @@ func (c *DTCPClient) open(method, urlStr string, headers map[string]string, res 
 	for k, v := range headers {
 		req.Header.Set(k, v)
 	}
-	resp, err := c.HTTPClient.Do(req)
+	httpClient := c.HTTPClient
+	if method == "GET" {
+		if c.StreamHTTPClient != nil {
+			httpClient = c.StreamHTTPClient
+		} else {
+			httpClient = &http.Client{Transport: c.HTTPClient.Transport}
+		}
+	}
+	resp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, MediaInfo{}, fmt.Errorf("media %s request failed: %v", method, err)
 	}
