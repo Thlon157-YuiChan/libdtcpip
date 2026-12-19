@@ -66,3 +66,12 @@ type Sink interface {
 	Commit() error
 	Discard() error
 }
+
+
+// Recording minimal for receiver.
+type Recording struct {
+	ID          string
+	Title       string
+	Resources   []Resource
+	SourceXML   string
+}
